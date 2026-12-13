@@ -21,7 +21,7 @@
 
 | Vectorized Strokes & Captions | Light Theme UI | 3D PyBullet Simulation |
 | :---: | :---: | :---: |
-| ![Strokes Preview](docs/strokes_preview.png) | ![Light Theme UI](docs/gui_light.png) | ![Simulation Preview](docs/simulation_preview.png) |
+| ![Strokes Preview](docs/strokes_preview.png) | ![Dark Theme UI](docs/gui_dark.png) | ![Simulation Preview](docs/simulation_preview.png) |
 
 ---
 
