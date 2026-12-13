@@ -19,7 +19,7 @@
   - **Portrait Sketching (`Sketch.py` + `model/u2net.py`)**: U-2-Net portrait neural network inference on CPU or CUDA GPU.
   - **Vectorizer (`Vectorize.py`)**: Millimetre-space skeletonization, 4× upscaled photo-driven extraction for individualized eyelids, irises, pupils, catchlight highlights, and eyebrows, solid-region hatching (`BLOB_RADIUS_MM` / `HATCH_MM`), and nearest-neighbour pen-travel optimization.
 
-| Vectorized Strokes & Captions | Light Theme UI | 3D PyBullet Simulation |
+| Vectorized Strokes & Captions | Dark Theme UI | 3D PyBullet Simulation |
 | :---: | :---: | :---: |
 | ![Strokes Preview](docs/strokes_preview.png) | ![Dark Theme UI](docs/gui_dark.png) | ![Simulation Preview](docs/simulation_preview.png) |
 
