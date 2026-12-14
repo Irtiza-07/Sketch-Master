@@ -1,4 +1,4 @@
-"""Centralized visual theme definitions (colours, spacing, radii, and typography) for Portrait Plotter."""
+"""Centralized visual theme definitions (colours, spacing, radii, and typography) for Sketch Master."""
 
 from __future__ import annotations
 

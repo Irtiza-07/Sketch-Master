@@ -10,7 +10,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 from skimage.morphology import skeletonize
 
-from app_paths import get_default_dataset_dir, resolve_model_path
+from app_paths import MAX_PERSON_NAME_LEN, get_default_dataset_dir, resolve_model_path, validate_person_name
 
 # ---------- physical size bounds ----------
 MIN_DRAW_SIZE_MM = 80.0
@@ -2058,7 +2058,7 @@ def run_vectorize(
     if watermark is None:
         watermark = meta.get("watermark", DEFAULT_WATERMARK) if meta else DEFAULT_WATERMARK
 
-    clean_name = (person_name or "").strip()
+    clean_name = validate_person_name(person_name)
     clean_wm = (watermark or "").strip()
     _, _, footer_mm = _plan_caption_layout(
         draw_size_mm=draw_size_mm,
@@ -2266,7 +2266,12 @@ def main():
         default=DRAW_SIZE_MM,
         help=f"Sketch longest side in mm ({MIN_DRAW_SIZE_MM:.0f} to {MAX_DRAW_SIZE_MM:.0f})",
     )
-    parser.add_argument("--name", type=str, default=None, help="Name of the person to write below the sketch")
+    parser.add_argument(
+        "--name",
+        type=str,
+        default=None,
+        help=f"Name of the person to write below the sketch (max {MAX_PERSON_NAME_LEN} chars)",
+    )
     parser.add_argument("--watermark", type=str, default=None, help="Watermark text to write below the sketch")
     args = parser.parse_args()
     run_vectorize(draw_size_mm=args.size, person_name=args.name, watermark=args.watermark)

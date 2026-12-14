@@ -10,6 +10,8 @@ import os
 from pathlib import Path
 import time
 
+from app_paths import validate_person_name
+
 
 def _configure_worker_threads():
     half_cores = str(max(1, (os.cpu_count() or 4) // 2))
@@ -80,7 +82,7 @@ def worker_main(cmd_queue, evt_queue, preload: bool = True):
         cy = float(params["cy"])
         dry_run = bool(params["dry_run"])
         send_to_arm = bool(params["send_to_arm"])
-        person_name = (params.get("person_name") or "").strip()
+        person_name = validate_person_name(params.get("person_name"))
 
         current_step = "preprocess"
         try:

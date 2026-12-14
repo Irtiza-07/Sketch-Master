@@ -2,7 +2,7 @@
 
 **Sketch Master** is an end-to-end AI portrait-to-pen-plotter desktop application (**PIEAS CV LAB**) that turns any portrait photo into smooth, hardware-ready vector strokes and G-code for the **Rotrics DexArm**.
 
-![Light Theme UI](docs/gui_light.png)
+![Light Theme UI](docs/sketch_master_light.png)
 
 ---
 
@@ -21,7 +21,7 @@
 
 | Vectorized Strokes & Captions | Dark Theme UI | 3D PyBullet Simulation |
 | :---: | :---: | :---: |
-| ![Strokes Preview](docs/strokes_preview.png) | ![Dark Theme UI](docs/gui_dark.png) | ![Simulation Preview](docs/simulation_preview.png) |
+| ![Strokes Preview](docs/sketch_master_strokes_preview.png) | ![Dark Theme UI](docs/sketch_master_dark.png) | ![Simulation Preview](docs/simulation_preview.png) |
 
 ---
 

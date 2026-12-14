@@ -3,6 +3,19 @@
 from pathlib import Path
 import sys
 
+# Optimum single-line / compact 2-line fit for 8 mm caption lettering across 80-140 mm sketches
+MAX_PERSON_NAME_LEN = 25
+
+
+def validate_person_name(person_name: str | None, max_len: int = MAX_PERSON_NAME_LEN) -> str:
+    """Normalize whitespace and enforce the optimum character limit for caption names."""
+    clean = " ".join((person_name or "").strip().split())
+    if len(clean) > max_len:
+        raise ValueError(
+            f"Person name must be at most {max_len} characters (got {len(clean)})."
+        )
+    return clean
+
 
 def get_resource_roots() -> list[Path]:
     """Return candidate directories where bundled Models/ and assets may live."""

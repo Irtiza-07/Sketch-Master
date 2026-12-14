@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 import torch
 
-from app_paths import get_default_dataset_dir, resolve_model_path
+from app_paths import MAX_PERSON_NAME_LEN, get_default_dataset_dir, resolve_model_path, validate_person_name
 from model import U2NET
 
 SIZE = 512
@@ -144,6 +144,9 @@ def run_sketch(
         else:
             print(msg)
 
+    clean_name = validate_person_name(person_name)
+    clean_wm = (watermark or "").strip()
+
     dataset_dir = get_default_dataset_dir()
     in_path = Path(input_file) if input_file is not None else dataset_dir / "face_nobg.png"
     out_path = Path(output_file) if output_file is not None else dataset_dir / "face_sketch.png"
@@ -157,8 +160,6 @@ def run_sketch(
     net, device = get_u2net_model(weights_path)
     log(f"Running U-2-Net portrait sketch on {device}...")
     portrait_sketch = predict(net, preprocess(bgr, device))
-    clean_name = (person_name or "").strip()
-    clean_wm = (watermark or "").strip()
     sketch, portrait_rows = add_caption_footer(portrait_sketch, person_name=clean_name, watermark=clean_wm)
     cv2.imwrite(str(out_path), sketch)
 
@@ -190,7 +191,12 @@ def run_sketch(
 
 def main():
     parser = argparse.ArgumentParser(description="Generate U-2-Net portrait sketch with caption")
-    parser.add_argument("--name", type=str, default="", help="Name of the person in the portrait")
+    parser.add_argument(
+        "--name",
+        type=str,
+        default="",
+        help=f"Name of the person in the portrait (max {MAX_PERSON_NAME_LEN} chars)",
+    )
     parser.add_argument("--watermark", type=str, default=DEFAULT_WATERMARK, help="Watermark text below sketch")
     args = parser.parse_args()
     run_sketch(person_name=args.name, watermark=args.watermark)
