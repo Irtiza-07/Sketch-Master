@@ -48,7 +48,7 @@ Sketch Drawing Project/
 ├── Models/
 │   └── blaze_face_short_range.tflite   # Bundled MediaPipe FaceDetector weights (224 KB)
 ├── Dataset/
-│   └── photo10.jpg         # Lightweight sample portrait for quick testing
+│   └── Child_Test_image.jpg # Sample portrait for quick testing
 ├── docs/                   # Screenshots & previews used in this README
 ├── requirements.txt
 └── .gitignore
